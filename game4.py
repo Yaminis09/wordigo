@@ -30,13 +30,14 @@ inside your web page. The app has its own form and doesn't need these.
 
 #import os
 import random
-
+'''
 words =[
     'hello', 'spark', 'beard', 'crane', 'flame',
     'plant', 'brick', 'ghost', 'water', 'cloud',
     'grape', 'smile', 'bread', 'chair', 'train',
     'lemon', 'tiger', 'pearl', 'stone', 'dream'
 ]
+'''
 
 # Colour code
 BG_GREEN = '\u001b[32m'

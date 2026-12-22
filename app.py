@@ -28,7 +28,8 @@ if "player_guess_word_list" not in st.session_state :
     st.session_state ['player_guess_word_list']= []
     
 if "secret_word" not in st.session_state :
-    st.session_state ['secret_word']=   random.choice(words).upper()
+    st.session_state ['secret_word']=   "APPLE"
+    #st.session_state ['secret_word']=   random.choice(words).upper()
 
   
 with st.form("guess_form",  clear_on_submit=True):
@@ -75,7 +76,7 @@ for row_number in range(5):
         results = ["red"] * 5      # unused, the slots are blank
         
      # Start the row: a container that puts the slots side by side
-    row_html = "<div style='display:flex; gap:16px; margin-bottom:14px'>"
+    row_html = "<div style='display:flex; justify-content:center; gap:16px; margin-bottom:14px'>"
     
         # Build one slot per character, pairing each letter with its colour label
     for letter, colour_name in zip(letters, results):
@@ -105,7 +106,8 @@ elif game_over:
 
 def new_game():
     st.session_state["player_guess_word_list"] = []
-    st.session_state["secret_word"] = random.choice(words).upper()
+    st.session_state ['secret_word']=   "APPLE"
+    #st.session_state["secret_word"] = random.choice(words).upper()
 
 # ... at the end of the file ...
 if game_over:
