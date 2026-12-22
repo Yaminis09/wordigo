@@ -14,7 +14,10 @@ COLOUR_HEX = {
 }
 
 st.markdown(
-    "<style>.stApp {background-color: #DCEBFA;}</style>",
+    """<style>.stApp {background-color: #DCEBFA;}
+    header {visibility: hidden;}
+    [data-testid="stToolbar"] {display: none;}
+    </style>""",
     unsafe_allow_html=True)
 
 st.title('Wordigo')
