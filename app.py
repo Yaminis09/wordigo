@@ -28,7 +28,7 @@ if "player_guess_word_list" not in st.session_state :
     st.session_state ['player_guess_word_list']= []
     
 if "secret_word" not in st.session_state :
-    st.session_state ['secret_word']=   random.choice(words)
+    st.session_state ['secret_word']=   random.choice(words).upper()
 
   
 with st.form("guess_form",  clear_on_submit=True):
@@ -105,7 +105,7 @@ elif game_over:
 
 def new_game():
     st.session_state["player_guess_word_list"] = []
-    st.session_state["secret_word"] = random.choice(words)
+    st.session_state["secret_word"] = random.choice(words).upper()
 
 # ... at the end of the file ...
 if game_over:
