@@ -47,7 +47,7 @@ BG_RESET = '\u001b[0m'
 
 # correct word
 #correct_word = random.choice(words)
-correct_word = random.choice(words)
+correct_word = "APPLE"
 correct_word = correct_word.upper()
 '''
 # Check the length of the guess word

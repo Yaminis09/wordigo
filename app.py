@@ -2,8 +2,7 @@ import random
 
 import streamlit as st
 
-from game4 import colours, words
-
+from game4 import colours
 
 
     
@@ -93,30 +92,48 @@ secret_word = st.session_state["secret_word"]
 game_won = secret_word in player_guess_word_list
 game_over = game_won or len(player_guess_word_list)>=5
 
-if game_won:
-    st.write("You guessed the word.")
-    st.write(f"The word is {secret_word}.")
+
+
+#if game_won:
+#    st.write("You guessed the word.")
+#    st.write(f"The word is {secret_word}.")
     
-elif game_over:
-    st.write("You could not the word.")
-    st.write(f"The word is {secret_word}.")
-
-
-
+#elif game_over:
+#    st.write("You could not the word.")
+#    st.write(f"The word is {secret_word}.")
 
 def new_game():
     st.session_state["player_guess_word_list"] = []
     st.session_state ['secret_word']=   "APPLE"
     #st.session_state["secret_word"] = random.choice(words).upper()
 
+    st.session_state["game_over"] = False
+    st.session_state["game_won"] = False
 # ... at the end of the file ...
+
+# Define the dialog using the @st.dialog decorator
+@st.dialog("Game Over")
+
+def show_result():
+    
+    if game_won:
+        st.write(f"Hurray!! Yes, the correct word was {secret_word}.")
+        
+    elif game_over:
+        st.write(f"Sadly, you could not guess the word. The correct word is {secret_word}")
+
+    #st.button("New game", on_click=new_game)
+    # Use an if-statement instead of on_click so st.rerun() closes the dialog cleanly
+    if st.button("New game"):
+        new_game()
+        st.rerun()
+
+
+
+
 if game_over:
-    st.button("New game", on_click=new_game)
-
-
-
-
-
+    show_result()
+    
 
 
 
