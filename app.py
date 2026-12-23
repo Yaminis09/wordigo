@@ -213,9 +213,12 @@ def new_game():
     st.session_state["player_guess_word_list"] = []
     #st.session_state ['secret_word']=   "APPLE"
     st.session_state["secret_word"] = random.choice(words).upper()
+    
+    st.session_state["bg_pairs"] = random.choice(BG_PAIRS)
 
     st.session_state["game_over"] = False
     st.session_state["game_won"] = False
+    
 # ... at the end of the file ...
 
 # Define the dialog using the @st.dialog decorator
