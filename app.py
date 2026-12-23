@@ -127,23 +127,57 @@ if "secret_word" not in st.session_state :
     #st.session_state ['secret_word']=   "APPLE"
     st.session_state ['secret_word']=   random.choice(words).upper()
 
-@st.dialog("Game Rules")
+@st.dialog("Welcome")
 def show_rules():
-    st.write("Guess the secret 5-letter word in 5 tries. The theme of all words is around Christmas, New Year and festivities.")
+    st.markdown(
+        "<h3 style='text-align: center;'>Rules</h3>", 
+        unsafe_allow_html=True
+    )
+    #st.write("Guess the secret 5-letter word in 5 tries.")
+    #st.write(" The theme of all words is around ***Christmas***, ***New Year*** and ***festivities***.")
     st.markdown(
         f"""
+        <div style="text-align: center;">
+        <p>Guess the secret 5-letter word in 5 tries.</p>
+        <p>The theme of all words is around <b><i>Christmas</i></b>, <b><i>New Year</i></b> and f<b><i>estivities</i></b>.</p>
+        """,
+
+        unsafe_allow_html=True)
+    st.markdown(
+        f"""
+        <div style="text-align: left;">
         <p>After each guess, the colour of each letter tells you how your guess performed:</p>
+
+        """,
+
+        unsafe_allow_html=True)
+    st.markdown(
+        f"""
+        <div style="text-align: center;">
+
         <p><b style="color:{COLOUR_HEX['green']}">Green</b>: Right Letter, Right Place</p>
         <p><b style="color:{COLOUR_HEX['yellow']}">Yellow</b>: Right Letter, Wrong Place</p>
         <p><b style="color:{COLOUR_HEX['red']}">Red</b>: letter is not in the word</p>
         """,
+
         unsafe_allow_html=True)
-    st.write("Your goal is to find the correct word by making your guesses.")
+
+    st.markdown(
+        f"""
+        <div style="text-align: left;">
+        <p><b>Your goal:</b></p>
+        <p>Find the correct word in minimum guesses.</p>
+
+        """,
+
+        unsafe_allow_html=True)
+    #st.write("Your goal:")
+    #st.write("Find the correct word in minimum guesses.")
     #st.write("Type exactly 5 letters. A mistake in typing does not cost an attempt.")
-    
-    if st.button("OK, let's play"):
-        st.session_state["rule_seen"] = True
-        st.rerun()
+    with st.container(horizontal_alignment="center"):
+        if st.button("OK, let's play"):
+            st.session_state["rule_seen"] = True
+            st.rerun()
 
 
 with st.form("guess_form",  clear_on_submit=True):
