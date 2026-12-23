@@ -13,7 +13,7 @@ COLOUR_HEX = {
 }
 
 st.markdown(
-    """<style>.stApp {background-color: #DCEBFA;}
+    """<style>.stApp {background-color: #E5EEE4;}
     header {visibility: hidden;}
     [data-testid="stToolbar"] {display: none;}
     </style>""",
