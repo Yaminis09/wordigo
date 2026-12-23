@@ -54,6 +54,8 @@ bg_colour1, bg_colour2 = st.session_state["bg_pairs"]
 
 st.markdown(
     f"""<style>
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap');
+
     .stApp {{
         --orn: url("data:image/png;base64,{img}");
         background-image:
@@ -69,6 +71,7 @@ st.markdown(
         background-repeat: no-repeat;
         background-attachment: fixed;
     }}
+
     @media (max-width: 800px) {{
         .stApp {{
             background-image: var(--orn), linear-gradient(135deg, {bg_colour1}, {bg_colour2});
@@ -76,13 +79,39 @@ st.markdown(
             background-size: 70px, cover;
         }}
     }}
+
+    [data-testid="stHeadingWithActionElements"],
+    div:has(> h1) {{
+        display: flex;
+        justify-content: center;
+    }}
+
+    .stApp h1 {{
+        font-family: 'Mountains of Christmas', cursive !important;
+        font-weight: 700 !important;
+        font-size: 4rem !important;
+        padding: 0.2em 0;
+        background: linear-gradient(90deg, #000000, #4A4A4A);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }}
+
+    [data-testid="stHeaderActionElements"] {{display: none;}}
+
+    [data-testid="stCaptionContainer"],
+    [data-testid="stCaptionContainer"] p {{
+        text-align: center;
+        font-size: 0.95rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #2E7D32;
+    }}
+
     header {{visibility: hidden;}}
     [data-testid="stToolbar"] {{display: none;}}
     </style>""",
     unsafe_allow_html=True)
-
-
-
 
 st.title('Wordigo')
 st.caption("Christmas and New Year edition")
