@@ -1,8 +1,9 @@
+
 import random
-
 import streamlit as st
-
-from game4 import colours
+from game4 import colours, words
+import base64
+from pathlib import Path
 
 
     
@@ -12,23 +13,88 @@ COLOUR_HEX = {
     "red":    "#C62828",
 }
 
+
+
+# ---- Named background colours (all light) ----
+SAGE       = "#E5EEE4"   # soft grey-green
+OAT        = "#F6F4E8"   # warm off-white
+BLUSH      = "#FFDDDD"   # pale pink
+SAND       = "#F9F0E0"   # light beige
+SKY        = "#CFEBFF"   # pale blue
+PEARL      = "#FFFAF3"   # creamy white
+MINT       = "#DAF9DE"   # fresh light green
+PETAL      = "#FFD8DF"   # rose pink
+DUSTY_ROSE = "#E7D3D3"   # muted pink-grey
+VANILLA    = "#FCF9EC"   # pale cream
+BUTTER     = "#FFF9D2"   # pale yellow
+
+# ---- Pairs for the gradient: (start colour, end colour) ----
+BG_PAIRS = [
+    (SKY, MINT),            # fresh morning
+    (SKY, PEARL),           # airy
+    (PETAL, SKY),           # candy
+    (BLUSH, SAND),          # peachy
+    (SAGE, VANILLA),        # calm garden
+    (MINT, BUTTER),         # spring
+    (OAT, SKY),             # soft day
+    (DUSTY_ROSE, PEARL),    # vintage rose
+]
+
+@st.cache_data
+def image_to_base64(file_name):
+    path = Path(__file__).parent / "image" / file_name
+    return base64.b64encode(path.read_bytes()).decode()
+
+img = image_to_base64("ornaments_small.png")
+
+
+if "bg_pairs" not in st.session_state:
+    st.session_state["bg_pairs"] = random.choice(BG_PAIRS)
+bg_colour1, bg_colour2 = st.session_state["bg_pairs"]
+
 st.markdown(
-    """<style>.stApp {background-color: #E5EEE4;}
-    header {visibility: hidden;}
-    [data-testid="stToolbar"] {display: none;}
+    f"""<style>
+    .stApp {{
+        --orn: url("data:image/png;base64,{img}");
+        background-image:
+            var(--orn), var(--orn), var(--orn), var(--orn),
+            var(--orn), var(--orn), var(--orn), var(--orn),
+            linear-gradient(135deg, {bg_colour1}, {bg_colour2});
+        background-position:
+            left 3% top 6%, left 6% top 42%, left 2% top 76%,
+            right 3% top 14%, right 6% top 52%, right 2% top 84%,
+            left 36% top 1%, right 34% top 2%,
+            center;
+        background-size: 130px, 130px, 130px, 130px, 130px, 130px, 130px, 130px, cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }}
+    @media (max-width: 800px) {{
+        .stApp {{
+            background-image: var(--orn), linear-gradient(135deg, {bg_colour1}, {bg_colour2});
+            background-position: right 4% top 1%, center;
+            background-size: 70px, cover;
+        }}
+    }}
+    header {{visibility: hidden;}}
+    [data-testid="stToolbar"] {{display: none;}}
     </style>""",
     unsafe_allow_html=True)
 
+
+
+
 st.title('Wordigo')
-# Wertigo
+st.caption("Christmas and New Year edition")
 # stopping the white board from erasing
 
 if "player_guess_word_list" not in st.session_state :
     st.session_state ['player_guess_word_list']= []
     
 if "secret_word" not in st.session_state :
-    st.session_state ['secret_word']=   "APPLE"
-    #st.session_state ['secret_word']=   random.choice(words).upper()
+    #st.session_state ['secret_word']=   "APPLE"
+    st.session_state ['secret_word']=   random.choice(words).upper()
+
 
   
 with st.form("guess_form",  clear_on_submit=True):
@@ -93,19 +159,10 @@ game_won = secret_word in player_guess_word_list
 game_over = game_won or len(player_guess_word_list)>=5
 
 
-
-#if game_won:
-#    st.write("You guessed the word.")
-#    st.write(f"The word is {secret_word}.")
-    
-#elif game_over:
-#    st.write("You could not the word.")
-#    st.write(f"The word is {secret_word}.")
-
 def new_game():
     st.session_state["player_guess_word_list"] = []
-    st.session_state ['secret_word']=   "APPLE"
-    #st.session_state["secret_word"] = random.choice(words).upper()
+    #st.session_state ['secret_word']=   "APPLE"
+    st.session_state["secret_word"] = random.choice(words).upper()
 
     st.session_state["game_over"] = False
     st.session_state["game_won"] = False

@@ -30,15 +30,31 @@ inside your web page. The app has its own form and doesn't need these.
 
 #import os
 import random
-'''
-words =[
-    'hello', 'spark', 'beard', 'crane', 'flame',
-    'plant', 'brick', 'ghost', 'water', 'cloud',
-    'grape', 'smile', 'bread', 'chair', 'train',
-    'lemon', 'tiger', 'pearl', 'stone', 'dream'
-]
-'''
 
+words = [
+    # ---- Easy (20) ----
+    'party', 'smile', 'happy', 'dance', 'music', 'sweet', 'cakes', 'light',
+    'laugh', 'gifts', 'jolly', 'cheer', 'treat', 'snowy', 'night', 'dress',
+    'pizza', 'candy', 'clock', 'sunny',
+
+    # ---- Moderate (60) ----
+    'snack', 'feast', 'toast', 'chime', 'bells', 'frost', 'gleam', 'spark',
+    'shine', 'merry', 'blaze', 'flame', 'torch', 'lamps', 'drums', 'beats',
+    'flute', 'piano', 'sings', 'chord', 'disco', 'crowd', 'flash', 'spice',
+    'grape', 'waltz', 'jokes', 'punch', 'baker', 'fruit', 'honey', 'mango',
+    'berry', 'sugar', 'cream', 'fudge', 'glaze', 'dream', 'fresh', 'begin',
+    'start', 'reset', 'goals', 'plans', 'ahead', 'lucky', 'grace', 'peace',
+    'unity', 'trust', 'grins', 'bliss', 'clink', 'stars', 'comet', 'lunar',
+    'skies', 'charm', 'bloom', 'bravo',
+
+    # ---- Difficult (20) ----
+    'elate', 'revel', 'mirth', 'spree', 'aglow', 'ember', 'glint', 'sheen',
+    'glitz', 'caper', 'larks', 'witty', 'zesty', 'plush', 'vivid', 'amity',
+    'exult', 'omens', 'epoch', 'augur',
+]
+
+assert all(len(w) == 5 for w in words), "A word is not 5 letters"
+assert len(set(words)) == len(words), "A word is repeated"
 # Colour code
 BG_GREEN = '\u001b[32m'
 BG_YELLOW = '\u001b[33m'
@@ -47,7 +63,7 @@ BG_RESET = '\u001b[0m'
 
 # correct word
 #correct_word = random.choice(words)
-correct_word = "APPLE"
+correct_word = random.choice(words).upper()
 correct_word = correct_word.upper()
 '''
 # Check the length of the guess word
