@@ -34,18 +34,27 @@ import random
 words = [
     # ---- Easy (20) ----
     'party', 'smile', 'happy', 'dance', 'music', 'sweet', 'cakes', 'light',
-    'laugh', 'gifts', 'jolly', 'cheer', 'treat', 'snowy', 'night', 'dress',
-    'pizza', 'candy', 'clock', 'sunny',
-
+    'laugh',  'jolly', 'cheer', 'treat', 'snowy', 'night', 'dress',
+    'pizza', 'candy', 'clock', 'sunny',  'santa', 'holly', 'elves', 'carol', 'angel',
+    'cocoa', 'socks', 'scarf', 'boots', 'cabin',
+'white', 'bells', 'sugar', 'apple',
+'flour', 'baked', 'cider',  
+'roast', 'gravy',  'plate', 'spoon',
+'queen', 'fairy', 'magic', 'photo',
+'video', 'games', 'cards', 'board', 'hotel',
+ 'hikes', 'rides', 'tours', 'trick',
     # ---- Moderate (60) ----
-    'snack', 'feast', 'toast', 'chime', 'bells', 'frost', 'gleam', 'spark',
+    'snack', 'feast', 'toast', 'chime',  'frost', 'gleam', 'spark',
     'shine', 'merry', 'blaze', 'flame', 'torch', 'lamps', 'drums', 'beats',
     'flute', 'piano', 'sings', 'chord', 'disco', 'crowd', 'flash', 'spice',
     'grape', 'waltz', 'jokes', 'punch', 'baker', 'fruit', 'honey', 'mango',
-    'berry', 'sugar', 'cream', 'fudge', 'glaze', 'dream', 'fresh', 'begin',
+    'berry',  'cream', 'fudge', 'glaze', 'dream', 'fresh', 'begin',
     'start', 'reset', 'goals', 'plans', 'ahead', 'lucky', 'grace', 'peace',
     'unity', 'trust', 'grins', 'bliss', 'clink', 'stars', 'comet', 'lunar',
-    'skies', 'charm', 'bloom', 'bravo',
+    'skies', 'charm', 'bloom', 'bravo','icier', 'flock',  'beach', 
+    'sandy',  'binge', 'chill','world',
+    'relax', 'shiny', 'sleet', 'polar', 'panda',
+ 'sleds',  'lodge',
 
     # ---- Difficult (20) ----
     'elate', 'revel', 'mirth', 'spree', 'aglow', 'ember', 'glint', 'sheen',
@@ -54,6 +63,7 @@ words = [
 ]
 
 assert all(len(w) == 5 for w in words), "A word is not 5 letters"
+
 assert len(set(words)) == len(words), "A word is repeated"
 # Colour code
 BG_GREEN = '\u001b[32m'

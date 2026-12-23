@@ -117,6 +117,9 @@ st.title('Wordigo')
 st.caption("Christmas and New Year edition")
 # stopping the white board from erasing
 
+if "rule_seen" not in st.session_state:
+    st.session_state["rule_seen"] = False
+    
 if "player_guess_word_list" not in st.session_state :
     st.session_state ['player_guess_word_list']= []
     
@@ -124,8 +127,25 @@ if "secret_word" not in st.session_state :
     #st.session_state ['secret_word']=   "APPLE"
     st.session_state ['secret_word']=   random.choice(words).upper()
 
+@st.dialog("Game Rules")
+def show_rules():
+    st.write("Guess the secret 5-letter word in 5 tries. Every word is a festive, "
+             "New Year or happiness word.")
+    st.markdown(
+        f"""
+        <p>After each guess, the colour of each letter tells you how it did:</p>
+        <p><b style="color:{COLOUR_HEX['green']}">Green</b>: right letter, right place</p>
+        <p><b style="color:{COLOUR_HEX['yellow']}">Yellow</b>: right letter, wrong place</p>
+        <p><b style="color:{COLOUR_HEX['red']}">Red</b>: letter is not in the word</p>
+        """,
+        unsafe_allow_html=True)
+    st.write("Type exactly 5 letters. A mistake in typing does not cost an attempt.")
+    
+    if st.button("OK, let's play"):
+        st.session_state["rule_seen"] = True
+        st.rerun()
 
-  
+
 with st.form("guess_form",  clear_on_submit=True):
     player_guess = st.text_input("Enter a 5-letter word", max_chars=5)
     submitted = st.form_submit_button("Submit your guess")
@@ -141,7 +161,8 @@ if submitted:
     elif len(player_guess) == 5 and player_guess.isalpha():
         st.session_state ['player_guess_word_list'].append(player_guess.upper())
         if player_guess.upper() ==  st.session_state ['secret_word'] :
-            st.balloons()
+            #st.balloons()
+            st.snow()
         
     else:
         st.error("Enter a 5 letter word")
@@ -217,8 +238,12 @@ def show_result():
 
 
 
-if game_over:
+if not st.session_state["rule_seen"]:
+    show_rules()
+elif game_over:
     show_result()
+
+
     
 
 
