@@ -129,17 +129,17 @@ if "secret_word" not in st.session_state :
 
 @st.dialog("Game Rules")
 def show_rules():
-    st.write("Guess the secret 5-letter word in 5 tries. Every word is a festive, "
-             "New Year or happiness word.")
+    st.write("Guess the secret 5-letter word in 5 tries. The theme of all words is around Christmas, New Year and festivities.")
     st.markdown(
         f"""
-        <p>After each guess, the colour of each letter tells you how it did:</p>
-        <p><b style="color:{COLOUR_HEX['green']}">Green</b>: right letter, right place</p>
-        <p><b style="color:{COLOUR_HEX['yellow']}">Yellow</b>: right letter, wrong place</p>
+        <p>After each guess, the colour of each letter tells you how your guess performed:</p>
+        <p><b style="color:{COLOUR_HEX['green']}">Green</b>: Right Letter, Right Place</p>
+        <p><b style="color:{COLOUR_HEX['yellow']}">Yellow</b>: Right Letter, Wrong Place</p>
         <p><b style="color:{COLOUR_HEX['red']}">Red</b>: letter is not in the word</p>
         """,
         unsafe_allow_html=True)
-    st.write("Type exactly 5 letters. A mistake in typing does not cost an attempt.")
+    st.write("Your goal is to find the correct word by making your guesses.")
+    #st.write("Type exactly 5 letters. A mistake in typing does not cost an attempt.")
     
     if st.button("OK, let's play"):
         st.session_state["rule_seen"] = True
