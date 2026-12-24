@@ -119,9 +119,15 @@ st.markdown(
 
     header {{visibility: hidden;}}
     [data-testid="stToolbar"] {{display: none;}}
+
+    [data-testid="stMainBlockContainer"],
+    .block-container {{
+        padding-top: 1.5rem !important;
+    }}
+
     .st-key-timer_box {{
         position: fixed;
-        top: 12px;
+        top: 35px;
         right: 14px;
         width: 110px;
         z-index: 1000;
@@ -129,6 +135,16 @@ st.markdown(
     .timer-label {{font-size: 0.85rem; font-weight: 700; text-align: right; color: #333;}}
     .timer-track {{height: 5px; background: rgba(0,0,0,0.15); border-radius: 3px; margin-top: 3px;}}
     .timer-fill {{height: 100%; background: #2E7D32; border-radius: 3px;}}
+
+    @media (max-width: 800px) {{
+        .st-key-timer_box {{
+            position: static;
+            width: 140px;
+            margin: 0 auto;
+        }}
+        .timer-label {{text-align: center;}}
+        .stApp h1 {{font-size: 3rem !important;}}
+    }}
     </style>""",
     unsafe_allow_html=True)
 
