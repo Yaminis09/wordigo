@@ -32,36 +32,32 @@ inside your web page. The app has its own form and doesn't need these.
 import random
 
 words = [
-    # ---- Easy (20) ----
-    'party', 'smile', 'happy', 'dance', 'music', 'sweet', 'cakes', 'light',
-    'laugh',  'jolly', 'cheer', 'treat', 'snowy', 'night', 'dress',
-    'pizza', 'candy', 'clock', 'sunny',  'santa', 'holly', 'elves', 'carol', 'angel',
-    'cocoa', 'socks', 'scarf', 'boots', 'cabin',
-'white', 'bells', 'sugar', 'apple',
-'flour', 'baked', 'cider',  
-'roast', 'gravy',  'plate', 'spoon',
-'queen', 'fairy', 'magic', 'photo',
-'video', 'games', 'cards', 'board', 'hotel',
- 'hikes', 'rides', 'tours', 'trick',
-    # ---- Moderate (60) ----
-    'snack', 'feast', 'toast', 'chime',  'frost', 'gleam', 'spark',
-    'shine', 'merry', 'blaze', 'flame', 'torch', 'lamps', 'drums', 'beats',
-    'flute', 'piano', 'sings', 'chord', 'disco', 'crowd', 'flash', 'spice',
-    'grape', 'waltz', 'jokes', 'punch', 'baker', 'fruit', 'honey', 'mango',
-    'berry',  'cream', 'fudge', 'glaze', 'dream', 'fresh', 'begin',
-    'start', 'reset', 'goals', 'plans', 'ahead', 'lucky', 'grace', 'peace',
-    'unity', 'trust', 'grins', 'bliss', 'clink', 'stars', 'comet', 'lunar',
-    'skies', 'charm', 'bloom', 'bravo','icier', 'flock',  'beach', 
-    'sandy',  'binge', 'chill','world',
-    'relax', 'shiny', 'sleet', 'polar', 'panda',
- 'sleds',  'lodge',
+    # ---- Easy (60) ----
+    'party', 'smile', 'happy', 'dance', 'music', 'sweet', 'light', 'laugh',
+    'jolly', 'cheer', 'treat', 'snowy', 'night', 'candy', 'clock', 'sunny',
+    'santa', 'holly', 'elves', 'carol', 'angel', 'cocoa', 'scarf', 'white',
+    'bells', 'sugar', 'apple', 'magic', 'photo', 'games', 'movie', 'pasta',
+    'pizza', 'bread', 'cream', 'honey', 'grape', 'glass', 'snack', 'toast',
+    'frost', 'flame', 'shine', 'merry', 'stars', 'gifts', 'dream', 'peace',
+    'lucky', 'fresh', 'relax', 'beach', 'first', 'clean', 'proud', 'great',
+    'grand', 'ready', 'super', 'thank',
 
-    # ---- Difficult (20) ----
-    'elate', 'revel', 'mirth', 'spree', 'aglow', 'ember', 'glint', 'sheen',
-    'glitz', 'caper', 'larks', 'witty', 'zesty', 'plush', 'vivid', 'amity',
-    'exult', 'omens', 'epoch', 'augur',
+    # ---- Moderate (75) ----
+    'feast', 'chime', 'gleam', 'spark', 'blaze', 'torch', 'flute', 'piano',
+    'chord', 'disco', 'crowd', 'flash', 'waltz', 'punch', 'baker', 'berry',
+    'renew', 'fudge', 'glaze', 'begin', 'start', 'reset', 'ahead', 'grace',
+    'unity', 'trust', 'bliss', 'clink', 'comet', 'lunar', 'cloud', 'charm',
+    'bloom', 'bravo', 'chill', 'polar', 'debut', 'sleet', 'choir', 'heart',
+    'pride', 'royal', 'crown', 'queen', 'fairy', 'story', 'stage', 'jelly',
+    'syrup', 'pecan', 'mocha', 'salad', 'glove', 'quilt', 'pearl', 'jewel',
+    'satin', 'shiny', 'burst', 'flare', 'fizzy', 'count', 'tempo', 'gnome',
+    'icing', 'brave', 'enjoy', 'balmy', 'decor', 'windy', 'jazzy', 'ivory',
+    'amber', 'crisp', 'glide',
+
+    # ---- Difficult (15) ----
+    'elate', 'revel', 'mirth', 'aglow', 'ember', 'glint', 'sheen', 'glitz',
+    'caper', 'zesty', 'plush', 'vivid', 'amity', 'exult', 'epoch',
 ]
-
 assert all(len(w) == 5 for w in words), "A word is not 5 letters"
 
 assert len(set(words)) == len(words), "A word is repeated"

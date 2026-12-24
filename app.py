@@ -4,6 +4,7 @@ import streamlit as st
 from game4 import colours, words
 import base64
 from pathlib import Path
+import time
 
 
     
@@ -127,7 +128,7 @@ if "secret_word" not in st.session_state :
     #st.session_state ['secret_word']=   "APPLE"
     st.session_state ['secret_word']=   random.choice(words).upper()
 
-@st.dialog("Welcome")
+@st.dialog("Welcome ✨")
 def show_rules():
     st.markdown(
         "<h3 style='text-align: center;'>Rules</h3>", 
@@ -139,7 +140,7 @@ def show_rules():
         f"""
         <div style="text-align: center;">
         <p>Guess the secret 5-letter word in 5 tries.</p>
-        <p>The theme of all words is around <b><i>Christmas</i></b>, <b><i>New Year</i></b> and f<b><i>estivities</i></b>.</p>
+        <p>The theme of all words is around <b><i>Christmas</i></b>, <b><i>New Year</i></b> and <b><i>festivities</i></b>.</p>
         """,
 
         unsafe_allow_html=True)
@@ -250,8 +251,8 @@ def new_game():
     
     st.session_state["bg_pairs"] = random.choice(BG_PAIRS)
 
-    st.session_state["game_over"] = False
-    st.session_state["game_won"] = False
+    #st.session_state["game_over"] = False
+    #st.session_state["game_won"] = False
     
 # ... at the end of the file ...
 
@@ -261,10 +262,12 @@ def new_game():
 def show_result():
     
     if game_won:
-        st.write(f"Hurray!! Yes, the correct word was {secret_word}.")
+        st.write(f"🎊Hurray!! ")
+        st.write(f"Yes, the correct word was {secret_word}.")
         
     elif game_over:
-        st.write(f"Sadly, you could not guess the word. The correct word is {secret_word}")
+        st.write(f"😔Sadly, you could not guess the word.")
+        st.write(f"The correct word is {secret_word}")
 
     #st.button("New game", on_click=new_game)
     # Use an if-statement instead of on_click so st.rerun() closes the dialog cleanly
@@ -284,6 +287,50 @@ elif game_over:
     
 
 
+
+DURATION = 180  # 3 minutes in seconds
+
+if "end_time" not in st.session_state:
+    st.session_state.end_time = None
+if "running" not in st.session_state:
+    st.session_state.running = False
+
+# 2. Control buttons
+col1, col2 = st.columns(2)
+with col1:
+    if st.button("Start / Restart"):
+        st.session_state.end_time = time.time() + DURATION
+        st.session_state.running = True
+        st.rerun()
+
+with col2:
+    if st.button("Stop / Reset"):
+        st.session_state.end_time = None
+        st.session_state.running = False
+        st.rerun()
+
+
+# 3. Auto-updating timer fragment (runs every 1 second when active)
+@st.fragment(run_every=1)
+def display_timer():
+    if st.session_state.running and st.session_state.end_time:
+        remaining = int(st.session_state.end_time - time.time())
+
+        if remaining > 0:
+            mins, secs = divmod(remaining, 60)
+            st.metric("Time Remaining", f"{mins:02d}:{secs:02d}")
+            # Optional: Add a visual progress bar
+            st.progress(remaining / DURATION)
+        else:
+            st.session_state.running = False
+            st.metric("Time Remaining", "00:00")
+            st.success("⏰ Time's up!")
+            st.balloons()
+    else:
+        st.metric("Time Remaining", "03:00")
+
+
+display_timer()
 
 
 
