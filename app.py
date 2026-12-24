@@ -136,7 +136,7 @@ st.markdown(
     .timer-track {{height: 5px; background: rgba(0,0,0,0.15); border-radius: 3px; margin-top: 3px;}}
     .timer-fill {{height: 100%; background: #2E7D32; border-radius: 3px;}}
 
-    @media (max-width: 800px) {{
+    @media (max-width: 1000px) {{
         .st-key-timer_box {{
             position: static;
             width: 140px;
@@ -172,26 +172,39 @@ if "running" not in st.session_state:
     st.session_state.running = False
 
 #--------------------------------------------------------------------------------------------------------
-
-
+    
+def time_is_up():
+    end = st.session_state.end_time
+    return end is not None and time.time() >= end
+  
 #--------------------------------------------------------------------------------------------------------
 
 # 3. Auto-updating timer fragment (runs every 1 second when active)
 @st.fragment(run_every=1)
 def display_timer():
-    if st.session_state.running and st.session_state.end_time:
-        remaining = int(st.session_state.end_time - time.time())
-        if remaining > 0:
-            mins, secs = divmod(remaining, 60)
-            label = f"⏱ {mins:02d}:{secs:02d}"
-            percent = remaining / DURATION * 100
-        else:
+    saved = st.session_state["player_guess_word_list"]
+    finished = st.session_state["secret_word"] in saved or len(saved) >= 5
+
+    # situation 1: game finished (word guessed or 5 tries used) -> show "Done", stop the clock
+    if finished:
+        st.session_state.running = False
+        label, percent = "🏁 Done", 0
+
+    # situation 2: time over -> show 00:00; if it was running, set running False and st.rerun()
+    elif time_is_up():
+        if st.session_state.running :
             st.session_state.running = False
-            label = "⏰ 00:00"
-            percent = 0
-    else:
-        label = "⏱ 03:00"
-        percent = 100
+            st.rerun()
+        label, percent = "🏁 Done", 0
+    
+    # situation 3: running -> work out minutes and seconds left
+    elif st.session_state.running and st.session_state.end_time:   # situation 3
+        remaining = int(st.session_state.end_time - time.time())
+        mins, secs = divmod(remaining, 60)
+        label = f"⏱ {mins:02d}:{secs:02d}"
+        percent = remaining / DURATION * 100
+    else:                                          # situation 4
+        label, percent = "⏱ 03:00", 100
 
     st.markdown(
         f"""<div class="timer-label">{label}</div>
@@ -200,6 +213,8 @@ def display_timer():
 
 with st.container(key="timer_box"):
     display_timer()
+    
+#--------------------------------------------------------------------------------------------------------
 
 
 @st.dialog("Welcome ✨")
@@ -281,15 +296,12 @@ if submitted:
     else:
         st.error("Enter a 5 letter word")
         
-#--------------------------------------------------------------------------------------------------------
 
 
 #--------------------------------------------------------------------------------------------------------
 
 # ---- Board: 5 rows, 5 slots each ----
 
-# Look of one slot: size, black line underneath, big bold centred letter.
-# The letter colour is added later, one slot at a time.
 SLOT_STYLE = (
     "width:48px; height:52px; border-bottom:3px solid black; "
     "text-align:center; font-size:38px; font-weight:700; line-height:52px"
@@ -329,8 +341,9 @@ st.markdown(
 
 secret_word = st.session_state["secret_word"]
 game_won = secret_word in player_guess_word_list
-game_over = game_won or len(player_guess_word_list)>=5
+game_over = game_won or len(player_guess_word_list)>=5 or time_is_up()
 
+#--------------------------------------------------------------------------------------------------------
 
 def new_game():
     st.session_state["player_guess_word_list"] = []
@@ -365,8 +378,7 @@ def show_result():
         new_game()
         st.rerun()
 
-
-
+#--------------------------------------------------------------------------------------------------------
 
 if not st.session_state["rule_seen"]:
     show_rules()
