@@ -220,24 +220,31 @@ with st.container(key="timer_box"):
 @st.dialog("Welcome ✨")
 def show_rules():
     st.markdown(
-        "<h3 style='text-align: center;'>Rules</h3>", 
+        f"""<h3 style='text-align: center;'>Hi🫶🏻</h3>
+        <div style="text-align: center;">
+        <p>I am <b>Wordigo</b>, A word guessing game</p>
+        <p>Get ready for Christmas cheer, New Year magic and festive fun!</p>        """,
+        unsafe_allow_html=True
+    )
+    st.markdown(
+        "<h3 style='text-align: left;'>How to play <b>Wordigo</b></h3>", 
         unsafe_allow_html=True
     )
     #st.write("Guess the secret 5-letter word in 5 tries.")
     #st.write(" The theme of all words is around ***Christmas***, ***New Year*** and ***festivities***.")
     st.markdown(
         f"""
-        <div style="text-align: center;">
-        <p>Guess the secret 5-letter word in 5 tries.</p>
-        <p>The theme of all words is around <b><i>Christmas</i></b>, <b><i>New Year</i></b> and <b><i>festivities</i></b>.</p>
+        <div style="text-align: left;">
+        <p>1. Guess the secret 5-letter word in 5 tries.</p>
+
         """,
 
         unsafe_allow_html=True)
     st.markdown(
         f"""
         <div style="text-align: left;">
-        <p>You will get 3 minutes to guess the correct word.</p>
-        <p>After each guess, the colour of each letter tells you how your guess performed:</p>
+        <p>2. You will get 3 minutes to guess the correct word.</p>
+        <p>3. After each guess, the colour of each letter tells you how your guess performed:</p>
 
         """,
 
@@ -257,7 +264,9 @@ def show_rules():
         f"""
         <div style="text-align: left;">
         <p><b>Your goal:</b></p>
-        <p>Find the correct word in minimum guesses and within time or you loose.</p>
+        <p>Find the secret word in minimum guesses and within time or you loose.</p>
+        <p><b>Between you and me... 🤫</b></p>
+        <p>Think Christmas, New Year and all things festive!</p>
 
         """,
 
