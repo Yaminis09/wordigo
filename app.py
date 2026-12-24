@@ -14,6 +14,7 @@ COLOUR_HEX = {
     "red":    "#C62828",
 }
 
+#--------------------------------------------------------------------------------------------------------
 
 
 # ---- Named background colours (all light) ----
@@ -41,6 +42,10 @@ BG_PAIRS = [
     (DUSTY_ROSE, PEARL),    # vintage rose
 ]
 
+DURATION = 180  # 3 minutes in seconds
+
+#--------------------------------------------------------------------------------------------------------
+
 @st.cache_data
 def image_to_base64(file_name):
     path = Path(__file__).parent / "image" / file_name
@@ -48,10 +53,13 @@ def image_to_base64(file_name):
 
 img = image_to_base64("ornaments_small.png")
 
+#--------------------------------------------------------------------------------------------------------
 
 if "bg_pairs" not in st.session_state:
     st.session_state["bg_pairs"] = random.choice(BG_PAIRS)
 bg_colour1, bg_colour2 = st.session_state["bg_pairs"]
+
+#--------------------------------------------------------------------------------------------------------
 
 st.markdown(
     f"""<style>
@@ -111,12 +119,25 @@ st.markdown(
 
     header {{visibility: hidden;}}
     [data-testid="stToolbar"] {{display: none;}}
+    .st-key-timer_box {{
+        position: fixed;
+        top: 12px;
+        right: 14px;
+        width: 110px;
+        z-index: 1000;
+    }}
+    .timer-label {{font-size: 0.85rem; font-weight: 700; text-align: right; color: #333;}}
+    .timer-track {{height: 5px; background: rgba(0,0,0,0.15); border-radius: 3px; margin-top: 3px;}}
+    .timer-fill {{height: 100%; background: #2E7D32; border-radius: 3px;}}
     </style>""",
     unsafe_allow_html=True)
 
+#--------------------------------------------------------------------------------------------------------
+
 st.title('Wordigo')
 st.caption("Christmas and New Year edition")
-# stopping the white board from erasing
+
+#--------------------------------------------------------------------------------------------------------
 
 if "rule_seen" not in st.session_state:
     st.session_state["rule_seen"] = False
@@ -127,6 +148,43 @@ if "player_guess_word_list" not in st.session_state :
 if "secret_word" not in st.session_state :
     #st.session_state ['secret_word']=   "APPLE"
     st.session_state ['secret_word']=   random.choice(words).upper()
+    
+if "end_time" not in st.session_state:
+    st.session_state.end_time = None
+    
+if "running" not in st.session_state:
+    st.session_state.running = False
+
+#--------------------------------------------------------------------------------------------------------
+
+
+#--------------------------------------------------------------------------------------------------------
+
+# 3. Auto-updating timer fragment (runs every 1 second when active)
+@st.fragment(run_every=1)
+def display_timer():
+    if st.session_state.running and st.session_state.end_time:
+        remaining = int(st.session_state.end_time - time.time())
+        if remaining > 0:
+            mins, secs = divmod(remaining, 60)
+            label = f"⏱ {mins:02d}:{secs:02d}"
+            percent = remaining / DURATION * 100
+        else:
+            st.session_state.running = False
+            label = "⏰ 00:00"
+            percent = 0
+    else:
+        label = "⏱ 03:00"
+        percent = 100
+
+    st.markdown(
+        f"""<div class="timer-label">{label}</div>
+        <div class="timer-track"><div class="timer-fill" style="width:{percent:.0f}%"></div></div>""",
+        unsafe_allow_html=True)
+
+with st.container(key="timer_box"):
+    display_timer()
+
 
 @st.dialog("Welcome ✨")
 def show_rules():
@@ -178,7 +236,11 @@ def show_rules():
     with st.container(horizontal_alignment="center"):
         if st.button("OK, let's play"):
             st.session_state["rule_seen"] = True
+            st.session_state["running"] = True
+            st.session_state["end_time"] = time.time() + DURATION
             st.rerun()
+            
+#--------------------------------------------------------------------------------------------------------
 
 
 with st.form("guess_form",  clear_on_submit=True):
@@ -187,6 +249,7 @@ with st.form("guess_form",  clear_on_submit=True):
 
 player_guess_word_list = st.session_state["player_guess_word_list"]
 
+#--------------------------------------------------------------------------------------------------------
 
 if submitted:
     
@@ -201,6 +264,11 @@ if submitted:
         
     else:
         st.error("Enter a 5 letter word")
+        
+#--------------------------------------------------------------------------------------------------------
+
+
+#--------------------------------------------------------------------------------------------------------
 
 # ---- Board: 5 rows, 5 slots each ----
 
@@ -236,8 +304,12 @@ for row_number in range(5):
     # Show the finished row on the page (HTML must be allowed)
     st.markdown(row_html, unsafe_allow_html=True)
 
+st.markdown(
+   "<p style='text-align:center; margin-top:80px; font-size:0.9rem; color:#333;'>"
+    "Made with ❤️ by Yamini</p>",
+    unsafe_allow_html=True)
 
-
+#--------------------------------------------------------------------------------------------------------
 
 secret_word = st.session_state["secret_word"]
 game_won = secret_word in player_guess_word_list
@@ -251,10 +323,12 @@ def new_game():
     
     st.session_state["bg_pairs"] = random.choice(BG_PAIRS)
 
-    #st.session_state["game_over"] = False
-    #st.session_state["game_won"] = False
-    
-# ... at the end of the file ...
+    st.session_state.end_time = time.time() + DURATION
+
+    st.session_state["running"] = True
+
+
+#--------------------------------------------------------------------------------------------------------
 
 # Define the dialog using the @st.dialog decorator
 @st.dialog("Game Over")
@@ -286,51 +360,6 @@ elif game_over:
 
     
 
-
-
-DURATION = 180  # 3 minutes in seconds
-
-if "end_time" not in st.session_state:
-    st.session_state.end_time = None
-if "running" not in st.session_state:
-    st.session_state.running = False
-
-# 2. Control buttons
-col1, col2 = st.columns(2)
-with col1:
-    if st.button("Start / Restart"):
-        st.session_state.end_time = time.time() + DURATION
-        st.session_state.running = True
-        st.rerun()
-
-with col2:
-    if st.button("Stop / Reset"):
-        st.session_state.end_time = None
-        st.session_state.running = False
-        st.rerun()
-
-
-# 3. Auto-updating timer fragment (runs every 1 second when active)
-@st.fragment(run_every=1)
-def display_timer():
-    if st.session_state.running and st.session_state.end_time:
-        remaining = int(st.session_state.end_time - time.time())
-
-        if remaining > 0:
-            mins, secs = divmod(remaining, 60)
-            st.metric("Time Remaining", f"{mins:02d}:{secs:02d}")
-            # Optional: Add a visual progress bar
-            st.progress(remaining / DURATION)
-        else:
-            st.session_state.running = False
-            st.metric("Time Remaining", "00:00")
-            st.success("⏰ Time's up!")
-            st.balloons()
-    else:
-        st.metric("Time Remaining", "03:00")
-
-
-display_timer()
 
 
 
