@@ -40,7 +40,9 @@ words = [
     'pizza', 'bread', 'cream', 'honey', 'grape', 'glass', 'snack', 'toast',
     'frost', 'flame', 'shine', 'merry', 'stars', 'gifts', 'dream', 'peace',
     'lucky', 'fresh', 'relax', 'beach', 'first', 'clean', 'proud', 'great',
-    'grand', 'ready', 'super', 'thank',
+    'grand', 'ready', 'super', 'thank', 'trees', 'cards', 'boxes', 'wraps',
+     'igloo', 'skate', 'flake', 'glory',
+    'young', 'goals', 'hopes', 'sheep', 'newly',
 
     # ---- Moderate (75) ----
     'feast', 'chime', 'gleam', 'spark', 'blaze', 'torch', 'flute', 'piano',
@@ -52,11 +54,12 @@ words = [
     'syrup', 'pecan', 'mocha', 'salad', 'glove', 'quilt', 'pearl', 'jewel',
     'satin', 'shiny', 'burst', 'flare', 'fizzy', 'count', 'tempo', 'gnome',
     'icing', 'brave', 'enjoy', 'balmy', 'decor', 'windy', 'jazzy', 'ivory',
-    'amber', 'crisp', 'glide',
+    'amber', 'crisp', 'glide','cedar', 'pines', 'glows', 'crepe', 'torte', 'brisk', 'slush', 'skier',
+    'camel', 'kings', 'faith', 'novel', 'yearn', 'vigil', 'fairs', 'fling',
 
     # ---- Difficult (15) ----
     'elate', 'revel', 'mirth', 'aglow', 'ember', 'glint', 'sheen', 'glitz',
-    'caper', 'zesty', 'plush', 'vivid', 'amity', 'exult', 'epoch',
+    'caper', 'zesty', 'plush', 'vivid', 'amity', 'exult', 'epoch','myrrh', 'spree', 'beano', 'fests',
 ]
 assert all(len(w) == 5 for w in words), "A word is not 5 letters"
 

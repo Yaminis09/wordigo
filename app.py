@@ -222,7 +222,7 @@ def show_rules():
     st.markdown(
         f"""<h3 style='text-align: center;'>Hi🫶🏻</h3>
         <div style="text-align: center;">
-        <p>I am <b>Wordigo</b>, A word guessing game</p>
+        <p>I am <b>Wordigo</b>, a word guessing game</p>
         <p>Get ready for Christmas cheer, New Year magic and festive fun!</p>        """,
         unsafe_allow_html=True
     )
