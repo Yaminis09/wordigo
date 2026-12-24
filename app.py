@@ -236,6 +236,7 @@ def show_rules():
     st.markdown(
         f"""
         <div style="text-align: left;">
+        <p>You will get 3 minutes to guess the correct word.</p>
         <p>After each guess, the colour of each letter tells you how your guess performed:</p>
 
         """,
@@ -256,7 +257,7 @@ def show_rules():
         f"""
         <div style="text-align: left;">
         <p><b>Your goal:</b></p>
-        <p>Find the correct word in minimum guesses.</p>
+        <p>Find the correct word in minimum guesses and within time or you loose.</p>
 
         """,
 
