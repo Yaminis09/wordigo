@@ -244,7 +244,8 @@ def show_rules():
         f"""
         <div style="text-align: left;">
         <p>2. You will get 3 minutes to guess the correct word.</p>
-        <p>3. After each guess, the colour of each letter tells you how your guess performed:</p>
+        <p>3. Every game has a new secret word.</p>
+        <p>4. After each guess, the colour of each letter tells you how your guess performed:</p>
 
         """,
 
@@ -264,7 +265,7 @@ def show_rules():
         f"""
         <div style="text-align: left;">
         <p><b>Your goal:</b></p>
-        <p>Find the secret word in minimum guesses and within time or you loose.</p>
+        <p>Find the secret word in as few guesses as you can, before the timer runs out or you lose.</p>
         <p><b>Between you and me... 🤫</b></p>
         <p>Think Christmas, New Year and all things festive!</p>
 
