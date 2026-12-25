@@ -42,7 +42,7 @@ BG_PAIRS = [
     (DUSTY_ROSE, PEARL),    # vintage rose
 ]
 
-DURATION = 180  # 3 minutes in seconds
+DURATION = 420  # 3 minutes in seconds
 
 #--------------------------------------------------------------------------------------------------------
 
